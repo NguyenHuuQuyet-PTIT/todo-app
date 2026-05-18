@@ -68,9 +68,22 @@ li {
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 #emptyMessage {
     color: #64748b;
     font-style: italic;
     text-align: center;
+}
+.delete-btn {
+    background: #dc2626;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
 }

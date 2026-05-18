@@ -11,6 +11,27 @@ function updateEmptyMessage() {
     }
 }
 
+function createTaskElement(taskName) {
+    const li = document.createElement("li");
+
+    const taskText = document.createElement("span");
+    taskText.textContent = taskName;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "X";
+    deleteButton.className = "delete-btn";
+
+    deleteButton.addEventListener("click", function () {
+        li.remove();
+        updateEmptyMessage();
+    });
+
+    li.appendChild(taskText);
+    li.appendChild(deleteButton);
+
+    return li;
+}
+
 todoForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -21,10 +42,8 @@ todoForm.addEventListener("submit", function (event) {
         return;
     }
 
-    const li = document.createElement("li");
-    li.textContent = taskName;
-
-    todoList.appendChild(li);
+    const taskElement = createTaskElement(taskName);
+    todoList.appendChild(taskElement);
 
     todoInput.value = "";
     todoInput.focus();
