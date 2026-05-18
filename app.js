@@ -1,6 +1,15 @@
 const todoForm = document.getElementById("todoForm");
 const todoInput = document.getElementById("todoInput");
 const todoList = document.getElementById("todoList");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function updateEmptyMessage() {
+    if (todoList.children.length === 0) {
+        emptyMessage.style.display = "block";
+    } else {
+        emptyMessage.style.display = "none";
+    }
+}
 
 todoForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -19,4 +28,8 @@ todoForm.addEventListener("submit", function (event) {
 
     todoInput.value = "";
     todoInput.focus();
+
+    updateEmptyMessage();
 });
+
+updateEmptyMessage();
